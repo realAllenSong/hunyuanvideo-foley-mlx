@@ -1,0 +1,25 @@
+HunyuanVideo-Foley MLX
+Copyright (C) 2026 Zhiyuan Song <https://github.com/realAllenSong>
+
+This repository ports Tencent HunyuanVideo-Foley to Apple MLX. It is a Model Derivative of
+Tencent Hunyuan and is distributed under the Tencent Hunyuan Community License Agreement
+(LICENSE), which does not apply in the European Union, the United Kingdom or South Korea.
+
+Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright
+© 2025 Tencent. All Rights Reserved. The trademark rights of "Tencent Hunyuan" are owned by
+Tencent or its affiliate.
+
+Changed files: every file under foley_mlx/ and tests/ was written for this port; model.py,
+dac.py and sample.py re-implement hifi_foley.py, the DAC VAE decoder and denoise_process of
+the upstream code (github.com/Tencent-Hunyuan/HunyuanVideo-Foley, commit df7b005) in MLX.
+
+Attribution for this port (additional term for these modifications, as Section 3 of the
+licence allows): anyone who uses, redistributes or builds on this port, including converted
+weights made with it, must keep this NOTICE and credit it visibly in their documentation or
+about page as:
+
+    MLX port of HunyuanVideo-Foley by realAllenSong
+    (https://github.com/realAllenSong/hunyuanvideo-foley-mlx)
+
+The port was made for ThunderTalk (https://github.com/realAllenSong/ThunderTalk), where it
+powers "sound for a video". Commercial questions: song@entropinia.com.

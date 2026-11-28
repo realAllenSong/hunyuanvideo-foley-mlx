@@ -1,0 +1,16 @@
+[project]
+name = "hunyuanvideo-foley-mlx"
+version = "0.1.0"
+description = "HunyuanVideo-Foley (Tencent) generator and audio VAE on Apple silicon with MLX"
+requires-python = ">=3.10"
+dependencies = ["mlx>=0.25", "numpy", "pyyaml"]
+
+[project.optional-dependencies]
+convert = ["torch"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["foley_mlx*"]

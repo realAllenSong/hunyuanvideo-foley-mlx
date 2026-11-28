@@ -1,0 +1,5 @@
+__pycache__/
+*.npy
+*.npz
+*.safetensors
+*.egg-info/
