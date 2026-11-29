@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this MLX port, please cite HunyuanVideo-Foley and credit the port."
+title: "HunyuanVideo-Foley MLX"
+abstract: "Tencent HunyuanVideo-Foley (XXL) ported to Apple MLX: video-to-audio foley generation on Apple silicon without PyTorch."
+type: software
+authors:
+  - alias: realAllenSong
+repository-code: "https://github.com/realAllenSong/hunyuanvideo-foley-mlx"
+url: "https://huggingface.co/mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit"
+keywords: [mlx, apple-silicon, foley, video-to-audio, sound-effects, hunyuanvideo-foley]
+license-url: "https://github.com/realAllenSong/hunyuanvideo-foley-mlx/blob/main/LICENSE"
+version: 0.2.0
+preferred-citation:
+  type: article
+  title: "HunyuanVideo-Foley: Multimodal Diffusion with Representation Alignment for High-Fidelity Foley Audio Generation"
+  authors:
+    - {family-names: Shan, given-names: Sizhe}
+    - {family-names: Li, given-names: Qiulin}
+    - {family-names: Cui, given-names: Yutao}
+    - {family-names: Yang, given-names: Miles}
+    - {family-names: Wang, given-names: Yuehai}
+    - {family-names: Yang, given-names: Qun}
+    - {family-names: Zhou, given-names: Jin}
+    - {family-names: Zhong, given-names: Zhao}
+  year: 2025
+  identifiers:
+    - {type: other, value: "arXiv:2508.16930"}

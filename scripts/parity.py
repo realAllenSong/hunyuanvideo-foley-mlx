@@ -3,7 +3,7 @@
 1. one TwoStreamCABlock and one SingleStreamBlock (block 0 of each)
 2. a whole model cut to 1 triple + 1 single block (embedders, sync injection, RoPE, final layer)
 
-usage: python tests/parity.py <weights dir> [--upstream-setup /path/to/tt-foley]
+usage: python scripts/parity.py <weights dir> [--upstream-setup /path/to/tt-foley]
 Needs the upstream package importable (ThunderTalk's foley runtime provides it).
 """
 import argparse

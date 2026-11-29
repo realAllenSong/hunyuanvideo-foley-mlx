@@ -96,11 +96,27 @@ class DACDecoder(nn.Module):
         super().__init__()
         self.post_quant_conv = Conv(latent_dim, latent_dim, 1)
         self.decoder = Decoder(latent_dim, decoder_dim, tuple(decoder_rates))
+        self.hop_length = math.prod(decoder_rates)          # samples per latent frame (960)
 
     def __call__(self, z):
         """z: [B, 128, T] latents -> audio [B, 1, T * 960] (float32)."""
         x = self.post_quant_conv(z.transpose(0, 2, 1).astype(mx.float32))
         return self.decoder(x).transpose(0, 2, 1)
+
+    def decode(self, z: mx.array, chunk: int = 50, context: int = 16) -> mx.array:
+        """Decode in overlapping 1 s chunks with 16 frames of context on each side: the same
+        audio as one pass (the receptive field is shorter), 2.0 GB instead of 5.6 GB for 15 s."""
+        frames = z.shape[-1]
+        if frames <= chunk + 2 * context:
+            return self(z)
+        hop, pieces = self.hop_length, []
+        for start in range(0, frames, chunk):
+            a, b = max(0, start - context), min(frames, start + chunk + context)
+            keep = min(chunk, frames - start)
+            y = self(z[..., a:b])[..., (start - a) * hop:(start - a + keep) * hop]
+            mx.eval(y)
+            pieces.append(y)
+        return mx.concatenate(pieces, axis=-1)
 
 
 # ----------------------------------------------------------------------------- conversion

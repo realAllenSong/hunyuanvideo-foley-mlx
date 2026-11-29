@@ -3,3 +3,4 @@ __pycache__/
 *.npz
 *.safetensors
 *.egg-info/
+.venv/

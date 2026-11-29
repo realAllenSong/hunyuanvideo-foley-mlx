@@ -1,12 +1,42 @@
 [project]
 name = "hunyuanvideo-foley-mlx"
-version = "0.1.0"
-description = "HunyuanVideo-Foley (Tencent) generator and audio VAE on Apple silicon with MLX"
+version = "0.2.0"
+description = "Tencent HunyuanVideo-Foley (XXL) on Apple silicon with MLX: generate sound effects for a silent video, no PyTorch"
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["mlx>=0.25", "numpy", "pyyaml"]
+license = { file = "LICENSE" }
+authors = [{ name = "realAllenSong" }]
+keywords = ["mlx", "apple-silicon", "foley", "video-to-audio", "sound-effects", "hunyuanvideo-foley",
+            "audio-generation", "text-to-audio", "macos"]
+classifiers = [
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mlx>=0.25",
+    "numpy",
+    "pyyaml",
+    "av>=12",
+    "pillow",
+    "transformers",
+    "huggingface_hub",
+]
 
 [project.optional-dependencies]
-convert = ["torch"]
+convert = ["torch", "safetensors"]
+dev = ["pytest"]
+
+[project.scripts]
+foley-mlx = "foley_mlx.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/realAllenSong/hunyuanvideo-foley-mlx"
+Weights = "https://huggingface.co/mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit"
+Upstream = "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley"
+"Used by ThunderTalk" = "https://github.com/realAllenSong/ThunderTalk"
 
 [build-system]
 requires = ["setuptools>=61"]
