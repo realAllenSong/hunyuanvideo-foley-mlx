@@ -23,7 +23,7 @@
   <a href="https://github.com/realAllenSong/hunyuanvideo-foley-mlx/actions/workflows/tests.yml"><img src="https://github.com/realAllenSong/hunyuanvideo-foley-mlx/actions/workflows/tests.yml/badge.svg" alt="tests" /></a>
   <img src="https://img.shields.io/badge/MLX-native-orange" alt="MLX 原生" />
   <a href="https://huggingface.co/mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20weights-mlx--community-yellow" alt="Hugging Face 权重" /></a>
-  <a href="https://github.com/realAllenSong/hunyuanvideo-foley-mlx/stargazers"><img src="https://img.shields.io/github/stars/realAllenSong/hunyuanvideo-foley-mlx?style=social" alt="GitHub stars" /></a>
+  <a href="https://github.com/realAllenSong/hunyuanvideo-foley-mlx"><img src="https://img.shields.io/github/stars/realAllenSong/hunyuanvideo-foley-mlx?style=social" alt="GitHub stars" /></a>
 </p>
 
 ---
@@ -126,7 +126,7 @@ pipe.save(audio, "clip.wav", video="clip.mp4", mux_to="clip_with_sound.mp4")
 
 ### mlx-audio
 
-这个模型正在作为第一个「视频到音频」模型加入 [mlx-audio](https://github.com/Blaizzy/mlx-audio)（[PR](https://github.com/Blaizzy/mlx-audio/pulls?q=is%3Apr+hunyuanvideo-foley)）：
+这个模型正在作为第一个「视频到音频」模型加入 [mlx-audio](https://github.com/Neywa-Labs/mlx-audio)（[PR](https://github.com/Neywa-Labs/mlx-audio/pull/1261)）：
 
 ```bash
 python -m mlx_audio.v2a.generate --model mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit \
@@ -225,4 +225,4 @@ python -m foley_mlx.convert HunyuanVideo-Foley xxl-mlx-8bit --bits 8
 - [腾讯混元](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley) 的 HunyuanVideo-Foley
 - [Apple MLX](https://github.com/ml-explore/mlx) 框架
 - 编码器来自 [Google SigLIP2](https://huggingface.co/google/siglip2-base-patch16-512)、[LAION CLAP](https://huggingface.co/laion/larger_clap_general) 和 [Synchformer](https://github.com/v-iashin/Synchformer)
-- [mlx-audio](https://github.com/Blaizzy/mlx-audio) 与 [mlx-community](https://huggingface.co/mlx-community)
+- [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) 与 [mlx-community](https://huggingface.co/mlx-community)

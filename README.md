@@ -23,7 +23,7 @@
   <a href="https://github.com/realAllenSong/hunyuanvideo-foley-mlx/actions/workflows/tests.yml"><img src="https://github.com/realAllenSong/hunyuanvideo-foley-mlx/actions/workflows/tests.yml/badge.svg" alt="tests" /></a>
   <img src="https://img.shields.io/badge/MLX-native-orange" alt="MLX native" />
   <a href="https://huggingface.co/mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20weights-mlx--community-yellow" alt="Weights on Hugging Face" /></a>
-  <a href="https://github.com/realAllenSong/hunyuanvideo-foley-mlx/stargazers"><img src="https://img.shields.io/github/stars/realAllenSong/hunyuanvideo-foley-mlx?style=social" alt="GitHub stars" /></a>
+  <a href="https://github.com/realAllenSong/hunyuanvideo-foley-mlx"><img src="https://img.shields.io/github/stars/realAllenSong/hunyuanvideo-foley-mlx?style=social" alt="GitHub stars" /></a>
 </p>
 
 ---
@@ -149,8 +149,8 @@ pipe.save(audio, "clip.wav", video="clip.mp4", mux_to="clip_with_sound.mp4")
 
 ### mlx-audio
 
-The same model is being added to [mlx-audio](https://github.com/Blaizzy/mlx-audio) as its
-first video-to-audio model ([pull request](https://github.com/Blaizzy/mlx-audio/pulls?q=is%3Apr+hunyuanvideo-foley)):
+The same model is being added to [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) as its
+first video-to-audio model ([pull request](https://github.com/Neywa-Labs/mlx-audio/pull/1261)):
 
 ```bash
 python -m mlx_audio.v2a.generate --model mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit \
@@ -269,4 +269,4 @@ If this saved you a GPU, a ⭐ helps others find it.
 - [Tencent Hunyuan](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley) for HunyuanVideo-Foley
 - [Apple MLX](https://github.com/ml-explore/mlx) for the framework
 - [Google SigLIP2](https://huggingface.co/google/siglip2-base-patch16-512), [LAION CLAP](https://huggingface.co/laion/larger_clap_general) and [Synchformer](https://github.com/v-iashin/Synchformer) for the encoders
-- [mlx-audio](https://github.com/Blaizzy/mlx-audio) and [mlx-community](https://huggingface.co/mlx-community)
+- [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) and [mlx-community](https://huggingface.co/mlx-community)
