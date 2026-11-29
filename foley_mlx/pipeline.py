@@ -22,6 +22,7 @@ from . import features, sample
 from .dac import DACDecoder, load_decoder
 
 DEFAULT_REPO = "mlx-community/HunyuanVideo-Foley-XXL-mlx-8bit"
+MIRROR_REPO = "Oulasong/HunyuanVideo-Foley-XXL-mlx-8bit"     # same files, the port author's copy
 SAMPLE_RATE = 48000
 WINDOW_SECONDS = 15.0
 OVERLAP_SECONDS = 1.0
@@ -34,7 +35,13 @@ def resolve(path_or_repo: str | Path) -> Path:
     if p.is_dir():
         return p
     from huggingface_hub import snapshot_download
-    return Path(snapshot_download(str(path_or_repo)))
+    from huggingface_hub.errors import RepositoryNotFoundError
+    try:
+        return Path(snapshot_download(str(path_or_repo)))
+    except RepositoryNotFoundError:
+        if str(path_or_repo) != DEFAULT_REPO:
+            raise
+        return Path(snapshot_download(MIRROR_REPO))
 
 
 def video_seconds(path: str) -> float:
